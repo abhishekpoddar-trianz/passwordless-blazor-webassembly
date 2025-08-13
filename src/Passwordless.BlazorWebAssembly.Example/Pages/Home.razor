@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @using Passwordless.BlazorWebAssembly.Abstractions
 @using Passwordless.BlazorWebAssembly.Example.Services.DemoBackend
 
@@ -6,6 +6,49 @@
 @inject IPasswordlessClient WebAuthnClient;
 
 <PageTitle>Home</PageTitle>
+
+@code {
+    private bool? IsBrowserSupported { get; set; }
+    private bool? IsPlatformSupported { get; set; }
+    private bool? IsAutofillSupported { get; set; }
+
+    private string RegisterFormName = "register-form";
+    private string LoginFormName = "login-form";
+
+    private RegisterModel RegisterViewModel { get; set; } = new RegisterModel();
+    private LoginModel LoginViewModel { get; set; } = new LoginModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        IsBrowserSupported = await WebAuthnClient.IsBrowserSupportedAsync();
+        IsPlatformSupported = await WebAuthnClient.IsPlatformSupportedAsync();
+        IsAutofillSupported = await WebAuthnClient.IsAutofillSupportedAsync();
+        await base.OnInitializedAsync();
+    }
+
+    private async Task OnRegistrationAsync()
+    {
+        // Registration logic will be implemented here
+    }
+
+    private async Task OnSignInAsync()
+    {
+        // Sign in logic will be implemented here
+    }
+
+    public class RegisterModel
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Username { get; set; }
+        public string Alias { get; set; }
+    }
+
+    public class LoginModel
+    {
+        public string Alias { get; set; }
+    }
+}
 
 <div class="container">
     <div class="row mb-2">
